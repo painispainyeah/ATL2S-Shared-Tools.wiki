@@ -6,7 +6,7 @@ This page records tools that are useful for development history but should not b
 
 A2CC is an experimental native compiler targeting the x86-64 HYPER environment. It implements a restricted C/C++-style language subset and generates freestanding ELF64 executables, with support for packaging them into the ATL2S A2EX executable format.
 
-The compiler currently supports a growing subset of language features, including variables, arithmetic and expressions, functions, recursion, control flow, arrays, pointers, basic structures and methods, enumerations, strings, basic console I/O, and selected preprocessor directives. It is not a complete C or C++ compiler. Full language compatibility, the C/C++ standard libraries, a conventional hosted runtime, and many advanced language features remain unimplemented.
+As of Commit 500b592, the compiler currently supports a growing subset of language features, including variables, arithmetic and expressions, functions, recursion, control flow, arrays, pointers, basic structures and methods, enumerations, strings, basic console I/O, and selected preprocessor directives. It is not a complete C or C++ compiler. Full language compatibility, the C/C++ standard libraries, a conventional hosted runtime, and many advanced language features remain unimplemented.
 
 A2CC is intended as an experimental compiler project within the ATL2S Shared Tools ecosystem. Its build utility handles compilation, ELF linking, A2EX packaging, and basic output validation. Generated executables must still comply with the capabilities and memory constraints of the target HYPER loader.
 
