@@ -2,15 +2,19 @@
 
 This page records tools that are useful for development history but should not be mistaken for supported production components.
 
-## A2CC compiler experiment
+## A2CC
 
-A2CC was an early attempt at a native compiler for a restricted C++ subset targeting HYPER. It is not a complete C++ compiler, does not implement the full language, and does not provide the standard library or a conventional hosted runtime.
+A2CC is an experimental native compiler targeting the x86-64 HYPER environment. It implements a restricted C/C++-style language subset and generates freestanding ELF64 executables, with support for packaging them into the ATL2S A2EX executable format.
 
-The experiment has demonstrated unsafe behavior, including the risk of corrupting source files and its own working files. Do not use it to build the ATL2S codebase or irreplaceable source. Keep tests isolated and disposable.
+The compiler currently supports a growing subset of language features, including variables, arithmetic and expressions, functions, recursion, control flow, arrays, pointers, basic structures and methods, enumerations, strings, basic console I/O, and selected preprocessor directives. It is not a complete C or C++ compiler. Full language compatibility, the C/C++ standard libraries, a conventional hosted runtime, and many advanced language features remain unimplemented.
 
-The `a2cc-workaround` example wraps the experiment with temporary copies for testing. That wrapper is not a correctness guarantee and does not turn A2CC into a reliable compiler.
+A2CC is intended as an experimental compiler project within the ATL2S Shared Tools ecosystem. Its build utility handles compilation, ELF linking, A2EX packaging, and basic output validation. Generated executables must still comply with the capabilities and memory constraints of the target HYPER loader.
 
-A future compiler direction should be chosen deliberately rather than treating this prototype as a required foundation.
+**Runtime compatibility is not yet complete.** The current HYPER shell loader has a limited executable image buffer, while A2CC itself has a substantially larger memory footprint. Consequently, successfully building and packaging A2CC does not mean that the compiler can already execute inside HYPER. Loader capacity and runtime integration remain outstanding work.
+
+A2CC should be developed and tested in isolated build directories with disposable test inputs. Do not use experimental compiler output to build critical ATL2S components until its correctness, stability, and target-runtime compatibility have been established.
+
+A2CC remains an experimental compiler rather than a required foundation for the ATL2S operating-system family. Its future development and role in the toolchain should be determined by measured capability and reliability, not by the fact that it was the first compiler experiment.
 
 ## A2FS unlink recovery experiment
 
